@@ -272,9 +272,8 @@ pub async fn get_rows_to_issue_dml(
                 .unwrap_or(&EMPTY_OTHERWISE)
                 .get_col_name_as_ref();
 
-            while next <= table_rows {
-                // consider insert here logic for spawning threads
-                if table_rows >= 1000 {
+            while next <= table_rows {                
+                if table_rows >= row_offset {
                     next += row_offset;
                     if next > table_rows {
                         let res = next - table_rows;
